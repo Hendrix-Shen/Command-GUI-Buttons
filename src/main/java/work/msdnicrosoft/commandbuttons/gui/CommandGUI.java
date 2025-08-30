@@ -103,4 +103,8 @@ public class CommandGUI extends LightweightGuiDescription {
         super.addPainters();
         this.rootPanel.setBackgroundPainter(BackgroundPainter.createColorful(0x4D000000));
     }
+
+    public boolean isSearchFocused() {
+        return this.search.isFocused();
+    }
 }

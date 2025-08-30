@@ -12,6 +12,8 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
+import work.msdnicrosoft.commandbuttons.CommandButtonsReference;
+import work.msdnicrosoft.commandbuttons.mixin.IKeyMapping;
 
 @Getter
 @Setter
@@ -26,7 +28,6 @@ public class WrapperCommandGUIScreen extends CottonClientScreen {
     public WrapperCommandGUIScreen(GuiDescription description) {
         super(description);
     }
-
 
     // Do not render background color in-game
     @Override
@@ -77,9 +78,7 @@ public class WrapperCommandGUIScreen extends CottonClientScreen {
 
     @Override
     public void removed() {
-        if (this.closeCallback != null) {
-            closeCallback.run();
-        }
+        this.doReturnAction();
         super.removed();
     }
 
@@ -88,12 +87,27 @@ public class WrapperCommandGUIScreen extends CottonClientScreen {
         // Support for returning to previous screens.
         if (ch == GLFW.GLFW_KEY_ESCAPE && this.parent != null) {
             Minecraft.getInstance().setScreen(this.parent);
-            if (this.returnAction != null) {
-                // Need to apply list update in main screen.
-                this.returnAction.run();
-            }
+            this.doReturnAction();
             return true;
         }
+
+        if (Minecraft.getInstance().level != null
+                && ch == ((IKeyMapping) CommandButtonsReference.OPEN_GUI_KEYBIND).mgbuttons$getKey().getValue()
+                && this.description instanceof CommandGUI
+                && !((CommandGUI) this.description).isSearchFocused()
+        ) {
+            Minecraft.getInstance().setScreen(null);
+            this.doReturnAction();
+            return true;
+        }
+
         return super.keyPressed(ch, keyCode, modifiers);
+    }
+
+    private void doReturnAction() {
+        if (this.returnAction != null) {
+            // Need to apply list update in main screen.
+            this.returnAction.run();
+        }
     }
 }

@@ -22,12 +22,7 @@ public class CommandButtons implements ModInitializer {
     @Override
     public void onInitialize() {
         ConfigManager.init();
-        KeyMapping keyBinding = KeyBindingHelper.registerKeyBinding(new KeyMapping(
-                "mgbuttons.key.opengui",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_G,
-                "mgbuttons.key.category"
-        ));
+        KeyMapping keyBinding = KeyBindingHelper.registerKeyBinding(CommandButtonsReference.OPEN_GUI_KEYBIND);
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (keyBinding.consumeClick()) {
