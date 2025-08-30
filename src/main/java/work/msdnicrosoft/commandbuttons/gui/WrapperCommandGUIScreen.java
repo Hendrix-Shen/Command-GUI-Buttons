@@ -78,7 +78,10 @@ public class WrapperCommandGUIScreen extends CottonClientScreen {
 
     @Override
     public void removed() {
-        this.doReturnAction();
+        if (this.closeCallback != null) {
+            this.closeCallback.run();
+        }
+
         super.removed();
     }
 
