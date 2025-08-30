@@ -23,8 +23,8 @@ public class CommandGUI extends LightweightGuiDescription {
 
     private final WTextFieldExtra search = (WTextFieldExtra) new WTextFieldExtra().setSuggestion(ComponentCompatApi.translatable("mgbuttons.gui.main.search"));
     private final WButton addBtn = new WButton(ComponentCompatApi.literal("+")).setOnClick(this::addCallBack);
-    private final WToggleButton editBtn = new WToggleButton(ComponentCompatApi.translatable("mgbuttons.gui.main.edit")).setColor(0xFFFFFF, 0xFFFFFF).setOnToggle(this::editBtnCallback);
-    private final WToggleButton deleteBtn = new WToggleButton(ComponentCompatApi.translatable("mgbuttons.gui.main.delete")).setColor(0xFFFFFF, 0xFFFFFF).setOnToggle(this::deleteBtnCallback);
+    private final WToggleButton editBtn = new WToggleButton(ComponentCompatApi.translatable("mgbuttons.gui.main.edit")).setColor(0xFFFFFFFF, 0xFFFFFFFF).setOnToggle(this::editBtnCallback);
+    private final WToggleButton deleteBtn = new WToggleButton(ComponentCompatApi.translatable("mgbuttons.gui.main.delete")).setColor(0xFFFFFFFF, 0xFFFFFFFF).setOnToggle(this::deleteBtnCallback);
 
     private final CommandListPanel<CommandItem, CommandDestination> commandPanel = new CommandListPanel<>(
             ConfigManager.getData(), CommandDestination::new, creator, this.search);
